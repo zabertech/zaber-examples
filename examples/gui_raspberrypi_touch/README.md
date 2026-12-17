@@ -15,7 +15,7 @@ regardless of the operating system or hardware.
 The application expects a single 2-axis controller with linear peripherals.
 You can modify the code if you have a different setup (e.g. an integrated single-axis device).
 
-To run the server, you'll need Python 3.9 (the default at the time of writing) and [pipenv](https://pipenv.pypa.io/en/latest/installation/).
+To run the server, you'll need Python 3.10 and [pipenv](https://pipenv.pypa.io/en/latest/installation/).
 You can remove the Python version requirement from `Pipfile` if you want to use a different Python version.
 
 ## Running
