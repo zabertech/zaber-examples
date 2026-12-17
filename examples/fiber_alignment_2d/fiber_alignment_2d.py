@@ -109,8 +109,8 @@ class FiberAlignment2D:
 
         # Determine which setting to use for current stage position when searching for first light
         # with streamed motion and triggers.
-        # Use to "encoder.pos" if both axes have encoders and "pos" otherwise.
-        if self._check_encoder(self.zaber_axis_1) and self._check_encoder(self.zaber_axis_2):
+        # Use to "encoder.pos" if both axes are servo and "pos" otherwise.
+        if self._is_servo(self.zaber_axis_1) and self._is_servo(self.zaber_axis_2):
             self.trigger_position_setting = "encoder.pos"
         else:
             self.trigger_position_setting = "pos"
@@ -132,13 +132,13 @@ class FiberAlignment2D:
         """Set max tangential and centripetal acceleration used in streams."""
         return self.zaber_axis_1.settings.convert_to_native_units("accel", self._stream_max_accel, accel_unit)
 
-    def _check_encoder(self, zaber_axis: Axis) -> bool:
-        """Check if axis has an encoder using encoder.mode.
+    def _is_servo(self, zaber_axis: Axis) -> bool:
+        """Check if axis is a servo motor and the encoder should be used for position feedback.
 
-        encoder.mode 0 means there is no encoder and 5 means it is disabled.
+        motor.type 2, 3, and 4 are servo motors.
         """
-        encoder_mode = zaber_axis.settings.get("encoder.mode")
-        return encoder_mode not in {0, 5}
+        motor_type = zaber_axis.settings.get("motor.type")
+        return motor_type in {2, 3, 4}
 
     def _check_single_device(self) -> bool:
         """Check if axes and io are all on the same device."""
